@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoria Viva | Plataforma Completa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="vista-login" class="pantalla-activa vista-auth">
+        <div class="login-overlay">
+            <div class="login-container">
+                <img src="logo.jpeg" alt="Logo Memoria Viva" class="logo-auth" onerror="this.style.display='none'">
+                <h2 class="titulo-login">BIENVENIDO</h2>
+                <h3 class="subtitulo-login">INICIE SU SESIÓN</h3>
+                <form id="formulario-login">
+                    <div class="grupo-input">
+                        <label>Correo electrónico</label>
+                        <div class="input-caja">
+                            <span>✉️</span>
+                            <input type="email" id="login-email" placeholder="tu_correo@gmail.com" required>
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Contraseña</label>
+                        <div class="input-caja">
+                            <span>🔒</span>
+                            <input type="password" id="login-pass" placeholder="Tu contraseña" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-principal">INICIAR SESIÓN</button>
+                    <button type="button" class="btn-texto" id="ir-a-registro">¿No tienes cuenta? Regístrate aquí</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="vista-registro" class="oculto vista-auth">
+        <div class="login-overlay">
+            <div class="login-container">
+                <img src="logo.jpeg" alt="Logo Memoria Viva" class="logo-auth" onerror="this.style.display='none'">
+                <h2 class="titulo-login">NUEVO EXPLORADOR</h2>
+                <h3 class="subtitulo-login">CREAR CUENTA</h3>
+                <form id="formulario-registro">
+                    <div class="grupo-input">
+                        <label>Nombre y Apellido</label>
+                        <div class="input-caja">
+                            <span>👤</span>
+                            <input type="text" id="reg-nombre" placeholder="Ej. Valeria Ramírez" required>
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Correo electrónico</label>
+                        <div class="input-caja">
+                            <span>✉️</span>
+                            <input type="email" id="reg-email" placeholder="correo@gmail.com" required>
+                        </div>
+                    </div>
+                    <div class="grupo-input">
+                        <label>Contraseña</label>
+                        <div class="input-caja">
+                            <span>🔒</span>
+                            <input type="password" id="reg-pass" placeholder="Crea una contraseña" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-principal">REGISTRARSE</button>
+                    <button type="button" class="btn-texto" id="ir-a-login">¿Ya tienes cuenta? Inicia sesión</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="vista-principal" class="oculto">
+        
+        <nav class="navbar">
+            <div class="logo-container" style="display: flex; align-items: center; gap: 10px;">
+                <img src="logo.jpeg" alt="Logo" class="logo-nav" onerror="this.style.display='none'">
+                <h2 style="color: var(--terracotta); font-weight: 900; margin: 0;">MemoriaViva</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a class="nav-link activo" data-target="sec-explorar">Explorar</a></li>
+                <li><a class="nav-link" data-target="sec-ver-resenas">Reseñas</a></li>
+                <li><a class="nav-link" data-target="sec-escribir-resena">Dejar Reseña</a></li>
+                <li><a class="nav-link" data-target="sec-chatbot">MemorIA (Chat)</a></li>
+                <li><a class="nav-link" data-target="sec-mapa">Rutas GPS</a></li>
+                <li><a class="nav-link" data-target="sec-reconstruccion">Reconstrucción con IA</a></li>
+            </ul>
+            <button class="btn-perfil nav-link" data-target="sec-perfil">Hola, <span class="nombre-usuario-dinamico">Usuario</span></button>
+        </nav>
+
+        <main class="contenedor-principal">
+            
+            <section id="sec-explorar" class="seccion-app">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <h2 class="titulo-seccion" style="margin-bottom: 10px;">Patrimonio <span class="destacado">Cultural</span></h2>
+                        <p>Descubre la historia detallada de cada sitio arqueológico peruano.</p>
+                    </div>
+                    <div class="buscador-container">
+                        <div class="input-caja" style="border: 2px solid var(--silver); background: var(--white); min-width: 300px;">
+                            <span>🔍</span>
+                            <input type="text" id="buscador-lugares" placeholder="Buscar lugar o cultura..." style="background: white;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-lugares" id="contenedor-lugares">
+                </div>
+            </section>
+
+            <section id="sec-ver-resenas" class="seccion-app oculto">
+                <h2 class="titulo-seccion">Experiencias de <span class="destacado">Viajeros</span></h2>
+                <p style="margin-bottom: 20px;">Haz clic en una reseña para leer los comentarios o dejar el tuyo.</p>
+                <div id="contenedor-resenas-publicas" class="grid-resenas"></div>
+            </section>
+
+            <section id="sec-escribir-resena" class="seccion-app oculto">
+                <div class="split-container">
+                    <div class="info-resena">
+                        <h2 class="titulo-seccion">Tu voz <span class="destacado">importa</span></h2>
+                        <p>Al compartir tu experiencia, ayudas a otros viajeros a descubrir la magia de nuestro patrimonio e incrementas tu nivel de <strong>Guardián del Patrimonio</strong>.</p>
+                        <div class="tips-resena">
+                            <ul style="list-style-position: inside; line-height: 1.8; color: var(--mine-shaft);">
+                                <li>Menciona cómo fue usar la Realidad Aumentada.</li>
+                                <li>Dale consejos a futuros visitantes.</li>
+                                <li>Evalúa la accesibilidad del lugar.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-container">
+                        <form id="formulario-resena">
+                            <label><strong>¿Qué lugar visitaste?</strong></label>
+                            <select id="lugar-resena" required class="input-form">
+                                <option value="" disabled selected>Selecciona un lugar histórico...</option>
+                                <option value="Machu Picchu">Machu Picchu</option>
+                                <option value="Huaca Pucllana">Huaca Pucllana</option>
+                                <option value="Líneas de Nazca">Líneas de Nazca</option>
+                                <option value="Caral">Ciudad Sagrada de Caral</option>
+                                <option value="Chan Chan">Chan Chan</option>
+                                <option value="Kuélap">Kuélap</option>
+                            </select>
+                            
+                            <label><strong>Calificación:</strong></label>
+                            <div class="estrellas-interactivas" id="selector-estrellas">
+                                <span data-valor="1">★</span><span data-valor="2">★</span><span data-valor="3">★</span><span data-valor="4">★</span><span data-valor="5">★</span>
+                            </div>
+                            <input type="hidden" id="valor-estrellas" value="0" required>
+                            
+                            <label><strong>Tu reseña:</strong></label>
+                            <textarea id="texto-resena" placeholder="Describe tu aventura..." required class="input-form area-texto"></textarea>
+                            <button type="submit" class="btn-principal">PUBLICAR EXPERIENCIA</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-chatbot" class="seccion-app oculto">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h3>🤖 MemorIA - Tu Guía Virtual</h3>
+                    </div>
+                    <div class="chat-mensajes" id="chat-mensajes">
+                        <div class="mensaje bot">¡Hola <span class="nombre-usuario-dinamico"></span>! Soy MemorIA. ¿De qué cultura o lugar quieres aprender hoy?</div>
+                    </div>
+                    <form id="formulario-chat" class="chat-input-area">
+                        <input type="text" id="input-chat" placeholder="Ej. Háblame de Caral..." required>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="sec-mapa" class="seccion-app oculto">
+                <h2 class="titulo-seccion">Rutas y <span class="destacado">Geolocalización</span></h2>
+                <div class="mapa-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15609.916949315581!2d-72.55627255452296!3d-13.163141151608627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x916d9a5f89555555%3A0x3a10370ea4a01a27!2sMachu%20Picchu!5e0!3m2!1ses-419!2spe!4v1680000000000!5m2!1ses-419!2spe" width="100%" height="500" style="border:0; border-radius:20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);"></iframe>
+                </div>
+            </section>
+
+            <section id="sec-perfil" class="seccion-app oculto">
+                <div class="perfil-layout">
+                    
+                    <div class="perfil-info-card">
+                        <div class="avatar-grande" style="background-color: var(--terracotta);">
+                            <span class="inicial-usuario">U</span>
+                        </div>
+                        <div id="perfil-vista">
+                            <h2 class="titulo-seccion" style="margin-bottom: 5px;"><span class="nombre-usuario-dinamico destacado">Usuario</span></h2>
+                            <p id="perfil-correo-txt">correo@ejemplo.com</p>
+                            
+                            <div class="stats-perfil">
+                                <div class="stat"><span class="stat-num">Nivel 3</span><br>Guardián</div>
+                                <div class="stat"><span class="stat-num" id="contador-visitas">0</span><br>Reseñas</div>
+                                <div class="stat"><span class="stat-num" id="contador-xp">850</span><br>XP Total</div>
+                            </div>
+                            
+                            <button id="btn-editar-perfil" class="btn-principal" style="margin-top:30px;">Editar Perfil</button>
+                            <button id="btn-cerrar-sesion" class="btn-texto" style="margin-top: 15px; color: var(--terracotta); font-weight: bold;">Cerrar Sesión</button>
+                        </div>
+
+                        <div id="perfil-edicion" class="oculto">
+                            <form id="formulario-editar-perfil">
+                                <input type="text" id="edit-nombre" class="input-form" placeholder="Nuevo nombre" required>
+                                <input type="email" id="edit-correo" class="input-form" placeholder="Nuevo correo" required>
+                                <button type="submit" class="btn-principal">Guardar Cambios</button>
+                                <button type="button" id="btn-cancelar-edicion" class="btn-texto" style="margin-top:10px;">Cancelar</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="perfil-insignias-card">
+                        <h3 style="margin-bottom: 25px; color: var(--mine-shaft-dark);">Mis Insignias Logradas</h3>
+                        <div class="grid-insignias">
+                            <div class="insignia desbloqueada">
+                                <div class="icono-insignia">🏛️</div>
+                                <h4>Explorador de Huacas</h4>
+                                <span>Bronce</span>
+                            </div>
+                            <div class="insignia desbloqueada">
+                                <div class="icono-insignia">🗿</div>
+                                <h4>Guardián Milenario</h4>
+                                <span>Plata</span>
+                            </div>
+                            <div class="insignia desbloqueada">
+                                <div class="icono-insignia">📜</div>
+                                <h4>Cronista del Desierto</h4>
+                                <span>Bronce</span>
+                            </div>
+                            <div class="insignia bloqueada">
+                                <div class="icono-insignia">🏺</div>
+                                <h4>Maestro Wari</h4>
+                                <span>Bloqueada</span>
+                            </div>
+                            <div class="insignia bloqueada">
+                                <div class="icono-insignia">🏔️</div>
+                                <h4>Hijo del Sol</h4>
+                                <span>Bloqueada</span>
+                            </div>
+                            <div class="insignia bloqueada">
+                                <div class="icono-insignia">⭐</div>
+                                <h4>Crítico Experto</h4>
+                                <span>Bloqueada</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="sec-reconstruccion" class="seccion-app oculto">
+                <h2 class="titulo-seccion">Reconstrucción con <span class="destacado">IA</span></h2>
+                <p style="margin-bottom: 30px;">Compara el estado actual de nuestros sitios arqueológicos con su antigua gloria reconstruida mediante Inteligencia Artificial.</p>
+
+                <div class="grid-reconstruccion">
+                    
+                    <div class="tarjeta-reconstruccion">
+                        <h3 style="text-align: center; margin-bottom: 20px; color: var(--terracotta);">Huaca Pucllana</h3>
+                        <div class="comparacion-container">
+                            <div class="img-comp">
+                                <span class="etiqueta-img">Antes (Estado actual)</span>
+                                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80" alt="Huaca Pucllana Antes">
+                            </div>
+                            <div class="img-comp">
+                                <span class="etiqueta-img">Después (Reconstrucción IA)</span>
+                                <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=800&q=80" alt="Huaca Pucllana IA">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-reconstruccion">
+                        <h3 style="text-align: center; margin-bottom: 20px; color: var(--terracotta);">Machu Picchu</h3>
+                        <div class="comparacion-container">
+                            <div class="img-comp">
+                                <span class="etiqueta-img">Antes (Estado actual)</span>
+                                <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=800&q=80" alt="Machu Picchu Antes">
+                            </div>
+                            <div class="img-comp">
+                                <span class="etiqueta-img">Después (Reconstrucción IA)</span>
+                                <img src="https://images.unsplash.com/photo-1509216242873-7786f446f465?auto=format&fit=crop&w=800&q=80" alt="Machu Picchu IA">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal-lugar" class="modal oculto">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" id="cerrar-modal-lugar">×</span>
+            <img id="modal-lugar-img" src="" alt="Lugar" style="width:100%; height:300px; object-fit:cover; border-radius: 15px 15px 0 0;">
+            <div style="padding: 30px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                    <h2 id="modal-lugar-titulo" class="titulo-seccion" style="font-size: 2.2rem; margin-bottom: 0;">Título</h2>
+                    <span id="modal-lugar-cultura" style="background: var(--terracotta); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">Cultura</span>
+                </div>
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 20px; font-size: 0.9rem; color: var(--mine-shaft);">
+                    <p>📍 <strong>Ubicación:</strong> <span id="modal-lugar-ubicacion">Lugar</span></p>
+                    <p>⏳ <strong>Época:</strong> <span id="modal-lugar-epoca">Año</span></p>
+                </div>
+
+                <p id="modal-lugar-desc" style="line-height: 1.8; color: var(--mine-shaft-dark); margin-bottom: 20px; font-size: 1.05rem;"></p>
+                
+                <div style="background: var(--beige-linen); padding: 20px; border-radius: 15px; border-left: 5px solid var(--coastal-beige);">
+                    <h4 style="color: var(--terracotta); margin-bottom: 10px;">💡 ¿Sabías que...?</h4>
+                    <p id="modal-lugar-curioso" style="font-size: 0.95rem; font-style: italic; color: var(--mine-shaft-dark);"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-comentarios" class="modal oculto">
+        <div class="modal-contenido" style="max-width: 600px;">
+            <span class="cerrar-modal" id="cerrar-modal-comentarios">×</span>
+            <div style="padding: 30px;">
+                <h3 style="margin-bottom: 20px; color: var(--terracotta);">Reseña de <span id="modal-resena-autor"></span></h3>
+                <p id="modal-resena-texto" style="font-weight: 600; font-style: italic; margin-bottom: 30px;"></p>
+                
+                <h4 style="margin-bottom: 15px;">Comentarios (<span id="modal-resena-count">0</span>)</h4>
+                <div id="contenedor-lista-comentarios" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px; background: var(--beige-linen); padding: 15px; border-radius: 10px;">
+                </div>
+                
+                <form id="formulario-nuevo-comentario" style="display:flex; gap: 10px;">
+                    <input type="text" id="input-nuevo-comentario" placeholder="Escribe un comentario..." required class="input-form" style="margin-bottom:0;">
+                    <button type="submit" class="btn-principal" style="width: auto; margin:0; padding: 10px 20px;">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+
+    <button id="btn-ayuda-flotante" class="btn-ayuda-flotante">❓ Ayuda</button>
+
+    <div id="modal-ayuda" class="modal oculto">
+        <div class="modal-contenido" style="max-width: 650px;">
+            <span class="cerrar-modal" id="cerrar-modal-ayuda">×</span>
+            <div style="padding: 30px;">
+                <h2 class="titulo-seccion" style="color: var(--terracotta); font-size: 2rem; margin-bottom: 15px;">Guía de la Plataforma</h2>
+                <p style="margin-bottom: 25px; line-height: 1.6;">Bienvenido a <strong>Memoria Viva</strong>. Aquí tienes una explicación detallada de lo que encontrarás en cada sección de nuestro menú superior:</p>
+                
+                <ul class="lista-guia-ayuda" style="list-style: none; display: flex; flex-direction: column; gap: 15px; text-align: left;">
+                    <li><strong>🔍 Explorar:</strong> Base de datos interactiva con buscador en tiempo real para conocer la historia, cultura, ubicación y datos curiosos de los principales patrimonios arqueológicos del Perú.</li>
+                    <li><strong>⭐ Reseñas:</strong> Muro público donde se muestran las experiencias y puntuaciones de otros viajeros, permitiendo además añadir comentarios a sus publicaciones.</li>
+                    <li><strong>✍️ Dejar Reseña:</strong> Formulario para calificar los lugares históricos que has visitado, dar recomendaciones a la comunidad y sumar puntos de experiencia (XP) para subir tu nivel.</li>
+                    <li><strong>🤖 MemorIA (Chat):</strong> Tu guía virtual inteligente para resolver dudas rápidas y aprender de forma conversacional sobre cualquier cultura o sitio arqueológico.</li>
+                    <li><strong>📍 Rutas GPS:</strong> Mapa interactivo con geolocalización para ubicar geográficamente los monumentos y planificar eficientemente tus visitas en ruta.</li>
+                    <li><strong>🏛️ Reconstrucción con IA:</strong> Galería visual interactiva diseñada para contrastar el estado actual en ruinas de los monumentos arqueológicos frente a su antigua gloria original reconstruida digitalmente mediante IA.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
